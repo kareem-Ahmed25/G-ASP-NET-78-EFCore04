@@ -78,6 +78,29 @@ namespace EFCore04.Migrations
                     b.HasKey("Code");
 
                     b.ToTable("Branches");
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "CAI-01",
+                            Address = "26 July Street, Downtown, Cairo",
+                            Name = "Cairo Main Branch",
+                            PhoneNumber = "0225780000"
+                        },
+                        new
+                        {
+                            Code = "ALX-01",
+                            Address = "Corniche Road, Smouha, Alexandria",
+                            Name = "Alexandria Branch",
+                            PhoneNumber = "0345430000"
+                        },
+                        new
+                        {
+                            Code = "GIZ-01",
+                            Address = "Tahrir Street, Dokki, Giza",
+                            Name = "Giza Branch",
+                            PhoneNumber = "0233370000"
+                        });
                 });
 
             modelBuilder.Entity("EFCore04.Models.Customer", b =>
@@ -193,6 +216,35 @@ namespace EFCore04.Migrations
                         .IsUnique();
 
                     b.ToTable("Managers");
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            BranchCode = "CAI-01",
+                            Email = "khaled.mansour@nationalbank.com",
+                            FullName = "Khaled Mansour",
+                            HireDate = new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01012345678"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            BranchCode = "ALX-01",
+                            Email = "salma.hassan@nationalbank.com",
+                            FullName = "Salma Hassan",
+                            HireDate = new DateTime(2020, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01123456789"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            BranchCode = "GIZ-01",
+                            Email = "omar.fathy@nationalbank.com",
+                            FullName = "Omar Fathy",
+                            HireDate = new DateTime(2021, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified),
+                            PhoneNumber = "01234567890"
+                        });
                 });
 
             modelBuilder.Entity("EFCore04.Models.Transaction", b =>
