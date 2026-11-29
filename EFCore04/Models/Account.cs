@@ -12,7 +12,7 @@ namespace EFCore04.Models
         public DateTime OpenDate { get; set; }
         public string BranchCode { get; set; }
         public Branch Branch { get; set; }
-        public ICollection<CustomerAccount> CustomerAccounts { get; set; } = new List<CustomerAccount>();>
+        public ICollection<CustomerAccount> CustomerAccounts { get; set; } = new List<CustomerAccount>();
         public ICollection<Transaction> Transactions { get; set; } = new List<Transaction>();
 
     }
