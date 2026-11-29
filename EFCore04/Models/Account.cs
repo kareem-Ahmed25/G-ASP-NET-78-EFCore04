@@ -6,7 +6,7 @@ namespace EFCore04.Models
 {
     public class Account
     {
-        public string AccountNumber { get; set; }
+        public int AccountNumber { get; set; }
         public string AccountType { get; set; }
         public decimal CurrentBalance { get; set; }
         public DateTime OpenDate { get; set; }
