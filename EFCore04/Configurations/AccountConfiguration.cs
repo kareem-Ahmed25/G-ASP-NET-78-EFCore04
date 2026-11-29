@@ -11,7 +11,7 @@ namespace EFCore04.Configurations
         public void Configure(EntityTypeBuilder<Account> builder)
         {
             builder.HasKey(a => a.AccountNumber);
-            builder.Property(a => a.AccountNumber).HasMaxLength(20);
+            builder.Property(a => a.AccountNumber).ValueGeneratedNever();
             builder.Property(a => a.CurrentBalance).HasPrecision(18, 2);
             builder.Property(a => a.AccountType).HasConversion<string>().HasMaxLength(20);
 

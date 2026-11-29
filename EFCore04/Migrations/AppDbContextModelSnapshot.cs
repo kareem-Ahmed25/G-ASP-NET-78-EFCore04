@@ -25,11 +25,7 @@ namespace EFCore04.Migrations
             modelBuilder.Entity("EFCore04.Models.Account", b =>
                 {
                     b.Property<int>("AccountNumber")
-                        .ValueGeneratedOnAdd()
-                        .HasMaxLength(20)
                         .HasColumnType("int");
-
-                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AccountNumber"));
 
                     b.Property<string>("AccountType")
                         .IsRequired()

@@ -3,6 +3,8 @@ using Microsoft.EntityFrameworkCore.Migrations;
 
 #nullable disable
 
+#pragma warning disable CA1814 // Prefer jagged arrays over multidimensional
+
 namespace EFCore04.Migrations
 {
     /// <inheritdoc />
@@ -48,8 +50,7 @@ namespace EFCore04.Migrations
                 name: "Accounts",
                 columns: table => new
                 {
-                    AccountNumber = table.Column<int>(type: "int", maxLength: 20, nullable: false)
-                        .Annotation("SqlServer:Identity", "1, 1"),
+                    AccountNumber = table.Column<int>(type: "int", nullable: false),
                     AccountType = table.Column<string>(type: "nvarchar(20)", maxLength: 20, nullable: false),
                     CurrentBalance = table.Column<decimal>(type: "decimal(18,2)", precision: 18, scale: 2, nullable: false),
                     OpenDate = table.Column<DateTime>(type: "datetime2", nullable: false),
@@ -137,6 +138,26 @@ namespace EFCore04.Migrations
                         principalTable: "Accounts",
                         principalColumn: "AccountNumber",
                         onDelete: ReferentialAction.Cascade);
+                });
+
+            migrationBuilder.InsertData(
+                table: "Branches",
+                columns: new[] { "Code", "Address", "Name", "PhoneNumber" },
+                values: new object[,]
+                {
+                    { "ALX-01", "Corniche Road, Smouha, Alexandria", "Alexandria Branch", "0345430000" },
+                    { "CAI-01", "26 July Street, Downtown, Cairo", "Cairo Main Branch", "0225780000" },
+                    { "GIZ-01", "Tahrir Street, Dokki, Giza", "Giza Branch", "0233370000" }
+                });
+
+            migrationBuilder.InsertData(
+                table: "Managers",
+                columns: new[] { "Id", "BranchCode", "Email", "FullName", "HireDate", "PhoneNumber" },
+                values: new object[,]
+                {
+                    { 1, "CAI-01", "khaled.mansour@nationalbank.com", "Khaled Mansour", new DateTime(2018, 3, 15, 0, 0, 0, 0, DateTimeKind.Unspecified), "01012345678" },
+                    { 2, "ALX-01", "salma.hassan@nationalbank.com", "Salma Hassan", new DateTime(2020, 7, 1, 0, 0, 0, 0, DateTimeKind.Unspecified), "01123456789" },
+                    { 3, "GIZ-01", "omar.fathy@nationalbank.com", "Omar Fathy", new DateTime(2021, 11, 20, 0, 0, 0, 0, DateTimeKind.Unspecified), "01234567890" }
                 });
 
             migrationBuilder.CreateIndex(
